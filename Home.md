@@ -1,4 +1,11 @@
 ## 목표
+|쿼리언어|동적 검색|페이징|정렬|벌크 쿼리|
+|--|--|--|--|--|
+|JPQL|Criteria|setFirstResult(), setMaxResults()|ORDER BY||
+|QueryDSL|BooleanBuilder or where 다중 파라미터|offset(), limit()|orderBy()||
+|Spring Data JPA|Specification|Pageable(Sort 포함)|Sort||
+|Spring Data JPA + QueryDSL|||||
+
 - 동적 쿼리(동적 검색, 동적 정렬, 동적 페이징)
   - JPQL => 조건 분기를 통해 복잡하게 구현해야 한다. 가능은 할건지??
   - JPRL + Criteria => JPA가 공식적으로 지원하는 JPQL 빌더지만 역시나 복잡하고 어렵게 구현해야 한다.
