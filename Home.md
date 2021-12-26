@@ -1,4 +1,4 @@
-## 목표
+## 개요
 |쿼리언어|동적 검색|페이징|정렬|벌크 쿼리|
 |--|--|--|--|--|
 |JPQL|Criteria|setFirstResult(), setMaxResults()|ORDER BY||
