@@ -5,7 +5,7 @@
 |QueryDSL|BooleanBuilder or where 다중 파라미터|offset(), limit()|orderBy()||
 |Spring Data JPA|Specification|Pageable(Sort 포함)|Sort||
 |Spring Data JPA + QueryDslPredicateExecutor|Predicate|Pageable(Sort포함)|-||
-|Spring Data JPA + QueryDslRepositorySupport|BooleanBuilder or where 다중 파라미터|Pageable(Sort 포함)|orderBy()||
+|Spring Data JPA + QueryDslRepositorySupport|BooleanBuilder or where 다중 파라미터|applyPagination<br>=>Pageable(Sort 포함)|orderBy()||
 
 - 동적 쿼리(동적 검색, 동적 정렬, 동적 페이징)
   - JPQL => 조건 분기를 통해 복잡하게 구현해야 한다. 가능은 할건지??
