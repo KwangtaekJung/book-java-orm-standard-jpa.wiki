@@ -1,11 +1,14 @@
 ## 개요
-|쿼리언어|동적 검색|페이징|정렬|벌크 쿼리|
-|--|--|--|--|--|
-|JPQL|Criteria|setFirstResult(), setMaxResults()|ORDER BY||
-|QueryDSL|BooleanBuilder or where 다중 파라미터|offset(), limit()|orderBy()||
-|Spring Data JPA|Specification|Pageable(Sort 포함)|Sort||
-|Spring Data JPA + QueryDslPredicateExecutor|Predicate|Pageable(Sort포함)|-||
-|Spring Data JPA + QueryDslRepositorySupport|BooleanBuilder or where 다중 파라미터|applyPagination<br>=>Pageable(Sort 포함)|orderBy()||
+|쿼리언어|동적 검색|페이징|정렬|벌크 쿼리|비고|
+|--|--|--|--|--|--|
+|JPQL|Criteria|setFirstResult(), setMaxResults()|ORDER BY|||
+|QueryDSL|BooleanBuilder or where 다중 파라미터|offset(), limit()|orderBy()|||
+|Spring Data JPA|Specification|Pageable(Sort 포함)|-|||
+|Spring Data JPA + QueryDslPredicateExecutor|Predicate|Pageable(Sort포함)|-|||
+|Spring Data JPA + QueryDsl|BooleanBuilder or where 다중 파라미터|.offset(pageable.getOffset())<br>.limit(pageable.getPageSize())<br>.orderBy()<br>.fetchResults()<br>...<br>return new PageImpl<>()|orderBy()<br>=>pageable.getSort()와 OrderSprcifier 이용||fetchResult()를 사용하면 count 쿼리를 한번 더 실행한다.<br>불필요한 정렬등도 같이 실행된다.|
+|Spring Data JPA + QueryDsl|BooleanBuilder or where 다중 파라미터|.offset(pageable.getOffset())<br>.limit(pageable.getPageSize())<br>.orderBy()<br>.fetch()<br>...<br>.fetchCount()<br>...<br>return new PageImpl<>()|orderBy()<br>=>pageable.getSort()와 OrderSprcifier 이용||fetch, fetchCount 나눠서 구현하는 방법|
+|Spring Data JPA + QueryDsl|BooleanBuilder or where 다중 파라미터|.fetch()<br>...<br>.fetchCount()<br>...<br>return PageableExecutionUtils.getPage()|orderBy()<br>=>pageable.getSort()와 OrderSprcifier 이용||countQuery 최적화|
+|Spring Data JPA + QueryDslRepositorySupport|BooleanBuilder or where 다중 파라미터|applyPagination<br>=>Pageable(Sort 포함)|orderBy()||offset,limit,orderBy를 직접 작성하지 않고 대신 처리해준다.<br>편리하지만 alias에 의한 orderBy 등은 동작하지 않는다.|
 
 - 동적 쿼리(동적 검색, 동적 정렬, 동적 페이징)
   - JPQL => 조건 분기를 통해 복잡하게 구현해야 한다. 가능은 할건지??
